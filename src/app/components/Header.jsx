@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { User, Calendar, FileText, Activity, Pill, Bell, Settings, Search, X, ChevronDown } from 'lucide-react';
+import InfinityHeartLogo from './Logo.jsx';
 
 const Header = ({ patient, activeTab, setActiveTab }) => {
   const [showSearch, setShowSearch] = useState(false);
@@ -21,7 +22,6 @@ const Header = ({ patient, activeTab, setActiveTab }) => {
   );
 
   const handlePatientSelect = (selectedPatient) => {
-    // In a real app, this would load the patient's data
     console.log('Selected patient:', selectedPatient);
     setShowSearch(false);
     setSearchQuery('');
@@ -32,17 +32,21 @@ const Header = ({ patient, activeTab, setActiveTab }) => {
     <header className="bg-gradient-to-br from-blue-50 to-blue-100 shadow-lg border-b border-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-6">
-          {/* Left side - Doctor info */}
-          <div className="flex items-center space-x-4">
-            <div className="relative">
-              <div className="h-12 w-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
-                <User className="h-7 w-7 text-white" />
+          {/* Left side - Logo & Doctor info */}
+          <div className="flex items-center space-x-6">
+            <InfinityHeartLogo />
+            <div className="h-8 w-px bg-gradient-to-b from-transparent via-gray-300 to-transparent"></div>
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                <div className="h-12 w-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
+                  <User className="h-7 w-7 text-white" />
+                </div>
+                <div className="absolute -top-1 -right-1 h-4 w-4 bg-green-400 rounded-full border-2 border-white"></div>
               </div>
-              <div className="absolute -top-1 -right-1 h-4 w-4 bg-green-400 rounded-full border-2 border-white"></div>
-            </div>
-            <div>
-              <h1 className="text-sm text-gray-700 font-medium">Welcome back,</h1>
-              <p className="text-lg font-semibold text-gray-900">Dr. Mpembe</p>
+              <div>
+                <h1 className="text-sm text-gray-700 font-medium">Welcome back,</h1>
+                <p className="text-lg font-semibold text-gray-900">Dr. Mpembe</p>
+              </div>
             </div>
           </div>
 
